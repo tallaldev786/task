@@ -1,0 +1,40 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Character {
+  createdAt: DateTime!
+  description: String!
+  gender: CharacterGender!
+  id: String!
+  image: String!
+  name: String!
+  status: CharacterStatus!
+}
+
+input CharacterFilterInput {
+  gender: CharacterGender
+  search: String
+  status: CharacterStatus
+}
+
+enum CharacterGender {
+  FEMALE
+  MALE
+  UNKNOWN
+}
+
+enum CharacterStatus {
+  ALIVE
+  DEAD
+  UNKNOWN
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Query {
+  characters(filter: CharacterFilterInput): [Character!]!
+}
